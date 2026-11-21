@@ -1,0 +1,79 @@
+<%# Products page: Red Leaves slider + two-column intro, then every product
+    from the catalog collection in a grid. Each card is partials/productCard.ejs. %>
+
+<div class="top">
+  <div id="slider-wrapper">
+    <div id="slider" class="nivoSlider">
+      <img src="/images/banners/banner_gpus.jpg" alt="Graphics cards" title="Graphics cards: RTX 4060 to 5080" />
+      <img src="/images/banners/banner_power.jpg" alt="Power supplies" title="Power supplies: 650W to 1200W" />
+      <img src="/images/banners/banner_cases.jpg" alt="Cases and cooling" title="Cases and cooling" />
+    </div>
+  </div>
+  <img class="slider-static" src="/images/banners/banner_gpus.jpg" alt="Graphics cards, power supplies, cases and cooling" />
+</div>
+
+<div id="content">
+  <div id="left">
+    <h1>Welcome to JB Computer Parts</h1>
+    <p>
+      We sell computer parts to builders all over the world: graphics cards,
+      power supplies, motherboards, CPUs, cases and cooling. Pick a part to see
+      the full details, or add it straight to your cart.
+    </p>
+  </div>
+
+  <div id="right">
+    <div class="side-box">
+      <h2>Your cart</h2>
+      <p>
+        <%= typeof cartCount !== "undefined" ? cartCount : 0 %> item(s) in your cart.
+        <a href="/cart">Go to cart</a>
+      </p>
+    </div>
+
+    <%# Countdown timer, from my Xenoblade Countdown.jsx. js/countdown.js fills it in. %>
+    <div class="side-box sale-box">
+      <h2>Weekly sale</h2>
+      <p>Ends Sunday at midnight:</p>
+      <p id="sale-countdown" class="countdown">Loading...</p>
+    </div>
+  </div>
+
+  <div class="full">
+    <h1>All products (<%= products.length %>)</h1>
+
+    <%# Search (from my Dark Souls weapons page) + category filter (from my
+        Xenoblade events page). js/products.js hides the cards that don't match. %>
+    <div class="product-toolbar">
+      <div class="toolbar-field">
+        <label for="product-search">Search by name</label>
+        <input type="search" id="product-search" placeholder="Try 5080 or Ryzen" />
+      </div>
+      <div class="toolbar-field">
+        <label for="category-filter">Filter by category</label>
+        <select id="category-filter">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+    </div>
+    <p id="search-status" class="search-status" role="status"></p>
+
+    <section class="events-grid" id="product-grid">
+      <% products.forEach((p) => { %>
+        <%- include("partials/productCard", { p }) %>
+      <% }) %>
+    </section>
+  </div>
+</div>
+
+<script src="/js/products.js"></script>
+<script src="/js/countdown.js"></script>
+
+<%# Red Leaves slider scripts (from the template's lib folder) %>
+<script src="/lib/jquery-1.4.3.min.js"></script>
+<script src="/lib/jquery.nivo.slider.pack.js"></script>
+<script>
+  $(window).load(function () {
+    $("#slider").nivoSlider({ effect: "fade", pauseTime: 4000 });
+  });
+</script>

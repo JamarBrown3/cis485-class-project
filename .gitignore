@@ -1,0 +1,15 @@
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+*.log
+coverage/
+.DS_Store
+
+# Made by the server when .env has no SESSION_SECRET
+.session-secret
+
+# Files made for a ChatGPT review, not part of the project
+chatgpt_review/

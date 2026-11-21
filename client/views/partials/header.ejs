@@ -1,0 +1,26 @@
+<%# Red Leaves header: nav (#buttons) on the left, logo (#logo) on the right.
+    Logged in → store links + cart count + logout. Logged out → login/register.
+    js/nav.js marks the current page's button as active (green). %>
+<div id="header">
+  <nav id="buttons">
+    <% if (loggedInUser) { %>
+      <a class="nav-button" href="/products">Products</a>
+      <a class="nav-button" href="/about">About Us</a>
+      <a class="nav-button" href="/contact">Contact</a>
+      <a class="nav-button" href="/cart">
+        <i class="fa fa-shopping-cart"></i> Cart
+        <span class="cart-count"><%= typeof cartCount !== "undefined" ? cartCount : 0 %></span>
+      </a>
+      <span class="nav-user">Hi, <%= loggedInUser %></span>
+      <a class="nav-button" href="/logout">Logout</a>
+    <% } else { %>
+      <a class="nav-button" href="/login">Login</a>
+      <a class="nav-button" href="/register">Register</a>
+    <% } %>
+  </nav>
+
+  <div id="logo">
+    <b><a href="/products">JB COMPUTER PARTS</a></b>
+    <h2>Build it. Upgrade it. Game on.</h2>
+  </div>
+</div>

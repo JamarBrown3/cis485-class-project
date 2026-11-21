@@ -1,0 +1,64 @@
+<%# Contact page, from my old store's contact.html.
+    The form doesn't send anything (the PDF allows that); js/contact.js reads it,
+    like collectData() in my old contact.js. %>
+<div class="page-intro">
+  <p class="intro-title">Contact Information</p>
+  <br />
+  <p class="intro-text">Below is the contact information for our store.</p>
+</div>
+
+<div id="content">
+  <div id="left">
+    <h1>Contact us</h1>
+    <p>Send us a question or a comment about our store.</p>
+
+    <p id="contact-result" class="message success" hidden></p>
+
+    <form id="contact-form">
+      <div class="form-row two-up">
+        <div>
+          <label for="fname">First name</label>
+          <input type="text" id="fname" name="fname" placeholder="Your name..." />
+        </div>
+        <div>
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" name="lname" placeholder="Your last name..." />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-row">
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="Australia">Australia</option>
+          <option value="Canada">Canada</option>
+          <option value="USA" selected>USA</option>
+          <option value="Europe">Europe</option>
+          <option value="Russia">Russia</option>
+          <option value="China">China</option>
+          <option value="Korea">Korea</option>
+          <option value="India">India</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="subject">Comments</label>
+        <textarea id="subject" name="subject" rows="5" placeholder="Write something..."></textarea>
+      </div>
+      <button class="button1" type="button" id="contacted">Submit</button>
+    </form>
+  </div>
+
+  <div id="right">
+    <h2>Store information</h2>
+    <img class="contact-photo" src="/images/about/bmcc_location.jpg" alt="Borough of Manhattan Community College" />
+    <p>
+      Email: jamar.brown13@stu.bmcc.cuny.edu<br />
+      Address: 199 Chambers Street, New York, NY 10007<br />
+      College: Borough of Manhattan Community College
+    </p>
+  </div>
+</div>
+
+<script src="/js/contact.js"></script>

@@ -1,0 +1,42 @@
+<%# Product card, converted from my Xenoblade Event.jsx (React) to EJS.
+    React to EJS: className becomes class, {value} becomes an EJS print tag,
+    and {cond && (...)} becomes an EJS if block.
+    Receives one product as `p`: code, name, description, price, image. %>
+<%
+  // Small uppercase label (was the event's location name), worked out from the
+  // product name and image file name, with spaces removed ("Mother Board" → "motherboard")
+  const name = (p.name + " " + p.image).toLowerCase().replace(/[\s_]/g, "");
+  let label = "Computer Part";
+  if (name.includes("graphics")) label = "Graphics Card";
+  else if (name.includes("powersupply")) label = "Power Supply";
+  else if (name.includes("motherboard")) label = "Motherboard";
+  else if (name.includes("cooler")) label = "Cooling";
+  else if (name.includes("case") || name.includes("midtower")) label = "PC Case";
+  else if (name.includes("battery")) label = "CMOS Battery";
+  else if (/ryzen|intel|core|cpu|processor/.test(name)) label = "CPU";
+
+  const shortDescription =
+    p.description.length > 120 ? p.description.slice(0, 120) + "..." : p.description;
+%>
+<%# data-name / data-category are read by js/products.js for search and filter %>
+<article class="event-information" data-name="<%= p.name.toLowerCase() %>" data-category="<%= label %>">
+  <a href="/solopage/<%= p.code %>" class="event-image-link">
+    <img class="event-image" src="/images/<%= p.image %>" alt="<%= p.name %>" loading="lazy" />
+  </a>
+
+  <div class="event-content">
+    <p class="event-location"><%= label %></p>
+
+    <h3><a href="/solopage/<%= p.code %>"><%= p.name %></a></h3>
+
+    <p class="event-description"><%= shortDescription %></p>
+
+    <%# Footer line: was the event date, now the price + Add to Cart %>
+    <div class="event-date">
+      <span class="event-price"><i class="fa fa-tag" aria-hidden="true"></i> $<%= p.price.toFixed(2) %></span>
+      <form method="POST" action="/cart/add/<%= p.code %>">
+        <button class="button1" type="submit">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,39 @@
+<%# Receives: title, product. Show the full description, without truncation. %>
+<div id="content" class="rounded product-detail-page">
+  <h1>Product details</h1>
+
+  <div id="left">
+    <div class="product-photo-panel">
+      <img
+        class="product-detail-image"
+        src="/images/<%= product.image %>"
+        alt="<%= product.name %>"
+      />
+    </div>
+  </div>
+
+  <div id="right">
+    <article class="event-information product-detail-card">
+      <div class="event-content">
+        <p class="event-location">JB Computer Parts</p>
+        <h2 class="product-detail-name"><%= product.name %></h2>
+        <p class="product-detail-description"><%= product.description %></p>
+        <p>Available stock: <%= product.quantity %></p>
+
+        <div class="event-date">
+          <span class="event-price">$<%= product.price.toFixed(2) %></span>
+          <form method="POST" action="/cart/add/<%= product.code %>">
+            <button class="button1" type="submit">Add to Cart</button>
+          </form>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="full">
+    <nav class="store-page-actions" aria-label="Product navigation">
+      <a class="button3" href="/products">Back to Products</a>
+      <a class="button1" href="/cart">View Cart</a>
+    </nav>
+  </div>
+</div>

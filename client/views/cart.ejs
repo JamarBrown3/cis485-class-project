@@ -1,0 +1,81 @@
+<%# Receives: title, items, total. The shared layout supplies nav and footer. %>
+<div class="page-intro store-intro">
+  <p class="intro-title">Your shopping cart</p>
+  <br />
+  <p class="intro-text">Review your parts before placing your order.</p>
+</div>
+
+<div id="content" class="cart-page">
+  <h1>Your cart</h1>
+
+  <% if (items.length === 0) { %>
+    <div class="content-box cart-empty center">
+      <h2>Your cart is empty</h2>
+      <p>Find the parts for your next build in our catalog.</p>
+      <a class="button1" href="/products">Browse Products</a>
+    </div>
+  <% } else { %>
+    <p id="cart-help">Change a quantity and press Update. A quantity of 0 removes the item.</p>
+
+    <table class="cart-table" aria-describedby="cart-help">
+      <caption>Parts in your shopping cart</caption>
+      <thead>
+        <tr>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Price</th>
+          <th scope="col">Subtotal</th>
+          <th scope="col">Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach((item) => { %>
+          <tr>
+            <td class="cart-photo-cell">
+              <a href="/solopage/<%= item.code %>">
+                <img class="cart-photo" src="/images/<%= item.image %>" alt="<%= item.name %>" loading="lazy" />
+              </a>
+            </td>
+            <th scope="row" class="cart-name-cell">
+              <a href="/solopage/<%= item.code %>"><%= item.name %></a>
+            </th>
+            <td>
+              <span class="cart-cell-label" aria-hidden="true">Quantity</span>
+              <form class="cart-quantity-form" method="POST" action="/cart/update/<%= item.code %>">
+                <label class="store-sr-only" for="cart-quantity-<%= item.code %>">Quantity for <%= item.name %></label>
+                <input id="cart-quantity-<%= item.code %>" type="number" name="quantity" min="0" max="99" step="1" value="<%= item.quantity %>" required />
+                <button class="button3" type="submit">Update</button>
+              </form>
+            </td>
+            <td>
+              <span class="cart-cell-label" aria-hidden="true">Price</span>
+              <span class="cart-money">$<%= item.price.toFixed(2) %></span>
+            </td>
+            <td>
+              <span class="cart-cell-label" aria-hidden="true">Subtotal</span>
+              <strong class="cart-money">$<%= (item.price * item.quantity).toFixed(2) %></strong>
+            </td>
+            <td>
+              <span class="cart-cell-label" aria-hidden="true">Remove</span>
+              <form method="POST" action="/cart/delete/<%= item.code %>">
+                <button class="button2" type="submit" aria-label="Remove <%= item.name %> from cart">Remove</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div class="full">
+      <section class="cart-summary" aria-labelledby="cart-total-heading">
+        <h2 id="cart-total-heading">Grand total</h2>
+        <p class="cart-total">$<%= total.toFixed(2) %></p>
+        <div class="store-page-actions">
+          <a class="button1" href="/thankyou">Place Order</a>
+          <a class="button3" href="/products">Continue Shopping</a>
+        </div>
+      </section>
+    </div>
+  <% } %>
+</div>

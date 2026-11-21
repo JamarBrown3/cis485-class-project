@@ -1,0 +1,386 @@
+[
+  {
+    "code": "1",
+    "name": "1200W Power Supply",
+    "description": "A 1200W power supply is a high-wattage component for a PC, designed to power demanding systems with multiple high-end components like top-tier GPUs and CPUs. These PSUs are often ATX 3.0 or ATX 3.1 compliant, feature high efficiency ratings like 80 Plus Platinum, and include native connectors for new graphics cards. Key features often include a fully modular design for easier cable management, quiet cooling solutions, and robust protection circuits for stable power delivery.",
+    "price": 300,
+    "quantity": 10,
+    "image": "1200W_Power_Supply.webp"
+  },
+  {
+    "code": "2",
+    "name": "1050W Power Supply",
+    "description": "A 1050W power supply unit (PSU) is a computer component that provides up to 1050 watts of electricity to run a PC, often featuring high efficiency ratings like 80 Plus Gold or Platinum, and support for modern standards like ATX 3.0 and PCIe 5.0 for next-generation GPUs. Key features include modular or non-modular cable designs, active PFC (Power Factor Correction), and various protection circuits to prevent damage. They are designed for high-performance computers with powerful CPUs and multiple graphics cards.",
+    "price": 490,
+    "quantity": 10,
+    "image": "1050W_Power_Supply.webp"
+  },
+  {
+    "code": "3",
+    "name": "900W Power Supply",
+    "description": "A 900W power supply (PSU) is a device that converts AC power to a lower-voltage DC power for use in computers or other electronics, capable of delivering up to 900 watts of total power. Descriptions vary based on the type: a PC power supply is a compact ATX form factor unit, often with features like 80 Plus certification and modular cables for efficiency and organization, while a benchtop or server power supply is larger and may be variable, with a 1U form factor, or redundant for continuous operation.",
+    "price": 370,
+    "quantity": 10,
+    "image": "900W_Power_Supply.jpeg"
+  },
+  {
+    "code": "4",
+    "name": "850W Power Supply",
+    "description": "An 850W power supply unit (PSU) provides a maximum of 850 watts of continuous power to a computer, making it suitable for high-performance gaming rigs and workstations. Key features typically include an 80 PLUS Gold certification for high energy efficiency (around 90%), an ATX form factor, and a cooling fan. Many modern 850W PSUs are fully modular for easier cable management and support newer standards like ATX 3.0 and PCIe 5.0 for compatibility with next-generation components.",
+    "price": 330,
+    "quantity": 10,
+    "image": "850W_Power_Supply.webp"
+  },
+  {
+    "code": "5",
+    "name": "700W Power Supply",
+    "description": "A 700W power supply is a component for a desktop computer that provides a maximum of 700 watts of power. These power supplies are designed to be compatible with a wide range of components, from gaming systems to standard desktops, and typically feature a 120mm fan for cooling. Key features include voltage and overload protections (like OVP, UVP, OCP, OPP, SCP, and OTP), a choice of modular or non-modular cables, and an auto-ranging voltage switch that can handle 115V or 230V input.",
+    "price": 150,
+    "quantity": 10,
+    "image": "700W_Power_Supply.webp"
+  },
+  {
+    "code": "6",
+    "name": "650W Power Supply",
+    "description": "A 650W power supply unit (PSU) is a computer component that provides a continuous 650 watts of power to a PC, making it suitable for most mid-to-high-end gaming systems. Key features often include various efficiency ratings (like 80 Plus Bronze or Gold), protection against over/under voltage and short circuits, and an integrated fan for cooling. Some models also have modular or semi-modular cables for better cable management and a compact form factor for easier installation.",
+    "price": 70,
+    "quantity": 10,
+    "image": "650W_Power_Supply.webp"
+  },
+  {
+    "code": "7",
+    "name": "5080 Graphics Card",
+    "description": "The 5080 Graphics Card is a high-end GPU built on NVIDIA's Blackwell architecture that provides extreme performance for gaming and creative applications. It features 16GB of GDDR7 memory, advanced AI capabilities through 5th-gen Tensor Cores and DLSS 4, and 4th-gen Ray Tracing Cores for realistic lighting. Key specifications include support for up to 8K resolution, a standard boost clock around (2.6) GHz, and a power consumption of about 600 watts.",
+    "price": 700,
+    "quantity": 10,
+    "image": "5080_Graphics_Card.webp"
+  },
+  {
+    "code": "8",
+    "name": "5070 Graphics Card",
+    "description": "The NVIDIA GeForce RTX 5070 is a graphics card based on the NVIDIA Blackwell architecture, featuring 12GB of GDDR7 memory, enhanced ray tracing and tensor cores, and support for technologies like DLSS 4 and NVIDIA Reflex. It includes advanced cooling solutions and provides a significant performance upgrade for gaming and creative tasks, with outputs supporting up to 8K resolution.",
+    "price": 600,
+    "quantity": 10,
+    "image": "5070_Graphics_Card.webp"
+  },
+  {
+    "code": "9",
+    "name": "5060 Graphics Card",
+    "description": "The NVIDIA RTX 5060 is a graphics card based on the Blackwell architecture, featuring 3840 CUDA cores, 8GB of GDDR7 memory, and support for technologies like DLSS 4 and Ray Tracing. It is designed for 1080p gaming, offers a Total Graphics Power of 145W, and has a recommended system power of 550W. Its specifications include a base clock of 2.28 GHz, a boost clock of 2.50 GHz, and connectivity options such as 3x DisplayPort 2.1b and 1x HDMI 2.1b.",
+    "price": 500,
+    "quantity": 10,
+    "image": "5060_Graphics_Card.webp"
+  },
+  {
+    "code": "10",
+    "name": "4080 Graphics Card",
+    "description": "The NVIDIA GeForce RTX 4080 is a high-end desktop graphics card built on the Ada Lovelace architecture, featuring 16GB of GDDR6X memory. It's designed for enthusiasts who need high performance for gaming and creative applications, delivering strong ray tracing and AI capabilities through 76 RT cores and 304 Tensor cores. The card is suitable for 4K gaming and features 9,728 CUDA cores, with a recommended power supply of 750 watts.",
+    "price": 440,
+    "quantity": 10,
+    "image": "4080_Graphics_Card.webp"
+  },
+  {
+    "code": "11",
+    "name": "4070 Graphics Card",
+    "description": "The NVIDIA GeForce RTX 4070 is a graphics card based on the Ada Lovelace architecture that provides strong 1440p gaming performance and is also capable at 4K, excelling particularly with AI-powered features like DLSS 3. Key specifications include 5888 CUDA cores, 12GB of GDDR6X memory on a 192-bit bus, and a 200W power draw. It offers features like real-time ray tracing, NVIDIA Reflex for lower latency, and is efficient, consuming significantly less power than the previous generation 3070 Ti.",
+    "price": 330,
+    "quantity": 10,
+    "image": "4070_Graphics_Card.webp"
+  },
+  {
+    "code": "12",
+    "name": "4060 Graphics Card",
+    "description": "The GeForce RTX 4060 is a performance-segment graphics card from NVIDIA, based on the Ada Lovelace architecture, featuring 3072 CUDA cores and 8GB of GDDR6 memory. It is designed for 1080p and 1440p gaming, supporting modern features like ray tracing and NVIDIA's DLSS 3 for enhanced performance and visuals. This card connects via a PCIe 4.0 interface, has a boost clock of up to 2460 MHz, and includes 1x HDMI 2.1 and 3x DisplayPort 1.4a outputs.",
+    "price": 190,
+    "quantity": 10,
+    "image": "4060_Graphics_Card.webp"
+  },
+  {
+    "code": "13",
+    "name": "Asus Water Cooler",
+    "description": "ASUS water coolers are all-in-one liquid CPU coolers that combine high-performance cooling with customizable aesthetics. They feature a closed-loop design with a pump and radiator, pre-installed fans, and are available in different series like ROG (Republic of Gamers) and Prime, each with unique features such as Asetek pumps, ARGB lighting, and built-in LCD screens for system monitoring. Key selling points include quiet operation, high airflow from optimized fans, and enhanced durability with features like braided tubing and improved cold plates.",
+    "price": 700,
+    "quantity": 10,
+    "image": "Asus_water_cooler.webp"
+  },
+  {
+    "code": "14",
+    "name": "iCue Titan Water Cooler",
+    "description": "The CORSAIR iCUE LINK TITAN RX is a high-performance liquid CPU cooler with a 2.1 IPS LCD screen for displaying custom content, powered by the iCUE LINK system for streamlined connections. It features a three-phase pump, a precision cold plate, iCUE LINK RX RGB fans, and includes pre-applied XTM70 thermal paste for efficient cooling. The cooler offers wide compatibility with modern Intel and AMD sockets, support for PWM fan control, and customizable RGB lighting.",
+    "price": 470,
+    "quantity": 10,
+    "image": "iCue_titan_water_cooler.webp"
+  },
+  {
+    "code": "15",
+    "name": "Cooler Master",
+    "description": "Cooler Master water coolers are all-in-one (AIO) liquid cooling systems that use a pump, radiator, and fans to efficiently cool a PC's CPU. They feature enhanced dual-chamber pumps for high flow rates, larger surface area radiators for better heat dissipation, and redesigned fans for improved performance and noise levels. Key components like the pump, fans, and tubing are optimized for performance and durability, with many models offering customizable RGB lighting.",
+    "price": 400,
+    "quantity": 10,
+    "image": "Cooler_Master.webp"
+  },
+  {
+    "code": "16",
+    "name": "Water Cooler 360",
+    "description": "The Water Cooler 360 is a high-performance all-in-one (AIO) liquid CPU cooler featuring a 360mm radiator for extreme cooling capability. Designed for overclocked systems and high-end gaming rigs, this cooler utilizes three 120mm PWM fans and a copper cold plate for maximum heat dissipation. Key features include RGB lighting with software control, a quiet pump design, and compatibility with all major CPU sockets. Perfect for keeping your processor temperatures low during intense gaming sessions or heavy computational workloads.",
+    "price": 320,
+    "quantity": 10,
+    "image": "Water_cooler_360.webp"
+  },
+  {
+    "code": "17",
+    "name": "iCue Water Cooler",
+    "description": "The iCue Water Cooler is a premium 240mm all-in-one liquid CPU cooler featuring dual 120mm RGB fans and vibrant addressable lighting. Designed for mid to high-end gaming systems, this cooler offers excellent thermal performance with its copper cold plate and efficient pump design. Key features include Corsair iCUE software integration for complete RGB customization, quiet PWM fan control, and easy installation across all major CPU sockets. Perfect for gamers who want both solid cooling performance and stunning visual aesthetics.",
+    "price": 200,
+    "quantity": 10,
+    "image": "iCue_water_cooler.webp"
+  },
+  {
+    "code": "18",
+    "name": "Hydro Water Cooler",
+    "description": "The Hydro Water Cooler is an affordable all-in-one liquid CPU cooler that provides basic liquid cooling at an entry-level price. Featuring a simple 120mm radiator and fan combo, this cooler offers better thermal performance than stock air coolers without breaking the bank. Key features include easy installation, basic RGB lighting, and compatibility with most common CPU sockets. Perfect for budget builders looking to upgrade from factory coolers or add some visual flair to their first gaming PC build.",
+    "price": 70,
+    "quantity": 10,
+    "image": "Hydro_water_cooler.webp"
+  },
+  {
+    "code": "19",
+    "name": "Asus White Wifi Strix Mother board",
+    "description": "The Asus White Wifi Strix Motherboard is a premium ATX platform featuring a stunning pure white aesthetic with silver accents, designed for high-end gaming and content creation builds. Built with robust power delivery systems and comprehensive cooling solutions, this board supports the latest processors and DDR5 memory with optimized overclocking capabilities. Key features include built-in WiFi 6E, PCIe 5.0 slots, multiple M.2 heatsinks, and Aura Sync RGB lighting for seamless system integration. Perfect for builders creating showcase-quality white-themed rigs that demand both exceptional performance and breathtaking visuals.",
+    "price": 800,
+    "quantity": 10,
+    "image": "Asus_white_wifi_strix_motherboard.webp"
+  },
+  {
+    "code": "20",
+    "name": "Gigabyte Mother Board",
+    "description": "The Gigabyte Motherboard is a high-performance ATX platform that delivers exceptional power and reliability at a competitive price point. Featuring a sleek black PCB with reinforced PCIe and memory slots, this board offers robust power delivery for stable overclocking and support for the latest processors and DDR5 memory. Key features include dual M.2 slots with heatsinks, 2.5GbE LAN, WiFi 6 connectivity, and comprehensive cooling solutions. Perfect for builders who demand top-tier performance without the premium aesthetic markup.",
+    "price": 650,
+    "quantity": 10,
+    "image": "Gigabyte_motherboard.webp"
+  },
+  {
+    "code": "21",
+    "name": "Gigabyte Eagle Mother Board",
+    "description": "The Gigabyte Eagle Motherboard is a reliable micro-ATX platform designed for budget-conscious builders who still demand quality performance. Featuring a straightforward black design with essential connectivity, this board provides solid power delivery for mainstream processors and DDR4 memory support. Key features include PCIe 4.0 support, multiple fan headers, basic audio codec, and Gigabyte's durable build quality. Perfect for entry-level gaming PCs, office builds, or as a cost-effective foundation for first-time system builders.",
+    "price": 560,
+    "quantity": 10,
+    "image": "Gigabyte_eagle_motherboard.webp"
+  },
+  {
+    "code": "22",
+    "name": "Gigabyte Aorous Mother Board",
+    "description": "The Gigabyte AORUS Motherboard strikes the perfect balance between performance and affordability in the mid-range segment. Featuring an ATX form factor with subtle RGB accents, this board offers enhanced power delivery over entry-level models while maintaining accessible pricing. Key features include dual M.2 slots, 2.5GbE LAN, basic audio enhancement, and support for mid-tier processors and DDR4 memory. Ideal for gamers building a solid 1080p/1440p gaming rig who want reliable performance without pushing into premium territory.",
+    "price": 480,
+    "quantity": 10,
+    "image": "Gigabyte_aorous_motherboard.webp"
+  },
+  {
+    "code": "23",
+    "name": "MSI Gaming Mother Board",
+    "description": "The MSI Gaming Motherboard is a budget-friendly ATX board that delivers essential gaming features without the premium cost. Featuring a dark PCB with red accents and basic RGB lighting, this board provides reliable performance for entry-level to mid-range gaming builds. Key features include support for mainstream processors, DDR4 memory compatibility, single M.2 slot, and Gigabit LAN. Perfect for first-time builders or budget gamers who want the MSI gaming brand experience at an accessible price point.",
+    "price": 370,
+    "quantity": 10,
+    "image": "MSI_gaming_motherboard.webp"
+  },
+  {
+    "code": "24",
+    "name": "Asus Strix Mother Board",
+    "description": "The Asus Strix Motherboard is our most affordable gaming motherboard, offering the trusted Strix branding at an entry-level price point. Featuring a basic black design with subtle Strix accents, this micro-ATX board provides solid performance for budget gaming builds and everyday computing. Key features include essential connectivity options, basic audio codec, and support for mainstream processors and DDR4 memory. Perfect for first-time builders or students who want the Asus Strix reputation without stretching their budget.",
+    "price": 240,
+    "quantity": 10,
+    "image": "Asus_Strix_motherboard.webp"
+  },
+  {
+    "code": "25",
+    "name": "AMD Ryzen Ultra Series",
+    "description": "The AMD Ryzen processor delivers outstanding power and speed, built for gamers and creators who demand high performance. With advanced multi-core technology, it crushes heavy tasks with ease.",
+    "price": 680,
+    "quantity": 10,
+    "image": "cpu6.jpeg"
+  },
+  {
+    "code": "26",
+    "name": "AMD Ryzen Performance Series",
+    "description": "This AMD Ryzen model offers reliable performance with efficient multi-core processing, making it great for everyday use, light gaming, and productive work. While it's not as powerful as higher-end Ryzen chips, it still delivers smooth and responsive performance where it counts. It's a strong and balanced option for users who want speed without heavy power demands.",
+    "price": 470,
+    "quantity": 10,
+    "image": "cpu4.jpg"
+  },
+  {
+    "code": "27",
+    "name": "Intel Core Streamline Edition",
+    "description": "This Intel processor delivers solid performance for daily computing, light gaming, and multitasking. It isn't as powerful as high-end AMD Ryzen models, but it still offers smooth operation and dependable speed for most users. A great choice for efficient, everyday performance without the high power cost.",
+    "price": 400,
+    "quantity": 10,
+    "image": "cpu1.webp"
+  },
+  {
+    "code": "28",
+    "name": "Intel Core Essential Series",
+    "description": "This Intel GPU provides dependable basic performance for everyday tasks such as web browsing, streaming, and standard office work. It's not designed for heavy gaming or demanding creative workloads, but it runs smoothly and efficiently for casual use. A practical and lightweight option for users who need reliability without high power requirements.",
+    "price": 340,
+    "quantity": 10,
+    "image": "cpu5.avif"
+  },
+  {
+    "code": "29",
+    "name": "Intel Core Basic Series",
+    "description": "The Intel Core Basic Series is designed for everyday computing, offering smooth performance for web browsing, streaming, and school or work tasks. It's not built for heavy gaming or advanced workloads, but it handles daily use reliably and efficiently. A great choice for users who just need a dependable, easy-to-use system.",
+    "price": 200,
+    "quantity": 10,
+    "image": "cpu3.jpeg"
+  },
+  {
+    "code": "30",
+    "name": "Intel Core Access Series",
+    "description": "The Intel Core Entry Series provides the essentials for basic computing needs such as browsing the internet, checking email, and using simple applications. It's not intended for gaming or demanding tasks, but it delivers steady and reliable performance for everyday use. A practical choice for users who need a functional and affordable system.",
+    "price": 70,
+    "quantity": 10,
+    "image": "cpu2.jpg"
+  },
+  {
+    "code": "31",
+    "name": "UltraMax CMOS Battery",
+    "description": "The UltraMax CMOS Battery delivers long-lasting, stable power to keep system settings and BIOS memory secure. Designed for reliability and durability, it ensures your devices stay configured and ready to go. This product is sold in a pack of 12, making it a cost-effective choice for repairs, builds, and replacements.",
+    "price": 170,
+    "quantity": 10,
+    "image": "cmos_battery2.jpeg"
+  },
+  {
+    "code": "32",
+    "name": "PowerPlus CMOS Battery",
+    "description": "The PowerPlus CMOS Battery provides dependable power to maintain BIOS settings and real-time system functions. It offers solid longevity and performance, making it a reliable choice for everyday builds and maintenance. This product comes in a pack of 12, giving you convenience and value for multiple devices or repairs.",
+    "price": 125,
+    "quantity": 10,
+    "image": "cmos_battery4.jpeg"
+  },
+  {
+    "code": "33",
+    "name": "CoreValue CMOS Battery",
+    "description": "The CoreValue CMOS Battery provides the essential power needed to maintain BIOS memory and system settings. It's designed for basic reliability, making it a practical choice for simple repairs and standard builds. Sold in a pack of 12, it offers budget-friendly convenience for everyday use.",
+    "price": 100,
+    "quantity": 10,
+    "image": "cmos_battery3.jpeg"
+  },
+  {
+    "code": "34",
+    "name": "BaseGrade CMOS Battery",
+    "description": "The BasicLine CMOS Battery offers simple, reliable performance for maintaining essential BIOS memory and system settings. It's best suited for older systems or light-use devices where high power isn't required. Sold in a pack of 12, it provides an affordable option for basic replacements and general upkeep.",
+    "price": 58,
+    "quantity": 10,
+    "image": "cmos_battery1.webp"
+  },
+  {
+    "code": "35",
+    "name": "SimpleCore CMOS Battery",
+    "description": "The EcoCore CMOS Battery provides basic power to keep BIOS settings and system memory running in everyday devices. Ideal for light-use systems or simple replacements, it offers dependable functionality at an affordable price. Sold in a pack of 12, it's a convenient and cost-effective option for bulk use or maintenance.",
+    "price": 36,
+    "quantity": 10,
+    "image": "cmos_battery6.jpeg"
+  },
+  {
+    "code": "36",
+    "name": "BudgetLine CMOS Battery",
+    "description": "The ValueCore CMOS Battery offers essential power for maintaining BIOS settings and system memory in basic devices. Perfect for minimal-use systems or simple replacements, it provides reliable performance at a budget-friendly price. Sold in a pack of 12, it's an easy and affordable choice for bulk maintenance or everyday needs.",
+    "price": 18,
+    "quantity": 10,
+    "image": "cmos_battery5.jpg"
+  },
+  {
+    "code": "37",
+    "name": "Limited Edition Pikachu Computer Case",
+    "description": "Level up your setup with this Limited Edition Pikachu Gaming Case, designed for fans who want style and performance in one. Featuring vibrant Pikachu-themed artwork and a durable, high-quality construction, it keeps your components cool while standing out on any desk. Perfect for gamers and collectors alike, this case combines functionality with iconic Pokémon flair.",
+    "price": 5000,
+    "quantity": 10,
+    "image": "Limited_edition_Pikachu_Case.webp"
+  },
+  {
+    "code": "38",
+    "name": "Dark Flash Computer Case",
+    "description": "The DarkFlash Computer Case combines sleek design with superior airflow to keep your components cool under heavy workloads. Its modern aesthetics, tempered glass panels, and customizable RGB lighting make it perfect for gamers and PC enthusiasts. Built for performance and style, this case offers easy cable management and ample space for high-end components.",
+    "price": 1000,
+    "quantity": 10,
+    "image": "Darkflash_Computer_Case.avif"
+  },
+  {
+    "code": "39",
+    "name": "Keidiers Computer Case",
+    "description": "The Kiedars Gaming Computer Case in vibrant orange combines bold style with high-performance design. It features optimized airflow, a spacious interior, and support for high-end components to keep your system cool and efficient. With tempered glass panels and customizable RGB lighting, this striking orange case makes your gaming setup stand out",
+    "price": 870,
+    "quantity": 10,
+    "image": "Keidiers_computer_Case.jpeg"
+  },
+  {
+    "code": "40",
+    "name": "Monster Shape Gaming Core Computer Case",
+    "description": "The Monster Shap Computer Case delivers a bold and aggressive design for gamers who want their setup to stand out. With superior airflow, ample space for high-end components, and customizable RGB lighting, it combines performance and style seamlessly. Its striking build and durable construction make it perfect for both serious gaming and showcasing your rig.",
+    "price": 780,
+    "quantity": 10,
+    "image": "Monster_shape_gaming_Case.avif"
+  },
+  {
+    "code": "41",
+    "name": "Elong Computer gaming Case",
+    "description": "This high performance gaming computer case offers a sleek, modern design with excellent airflow and component compatibility. With support for multiple fan and radiator configurations, tempered glass side panels, and a spacious interior, it's built to house high end hardware while looking sharp. Ideal for gamers and builders who need both function and style in one chassis",
+    "price": 700,
+    "quantity": 10,
+    "image": "Elong_Case.jpeg"
+  },
+  {
+    "code": "42",
+    "name": "Prism Midtower",
+    "description": "The Prism Tower Gaming Case in sleek white and black combines striking aesthetics with high-performance functionality. Its spacious interior and optimized airflow support high-end components while keeping your system cool. With tempered glass panels and customizable RGB lighting, this case offers both style and practicality for gamers and PC enthusiasts.",
+    "price": 590,
+    "quantity": 10,
+    "image": "Prism_Midtower.jpg"
+  },
+  {
+    "code": "43",
+    "name": "Snow White Case",
+    "description": "The Pure Snow White Gaming Case features a clean, minimalist design that stands out with its crisp, all-white finish. Built with optimized airflow and ample interior space, it supports high-performance components while keeping your system cool and organized. With tempered glass panels and a sleek modern look, this case brings both elegance and performance to any gaming setup.",
+    "price": 410,
+    "quantity": 10,
+    "image": "Snow_White_Case.jpeg"
+  },
+  {
+    "code": "44",
+    "name": "Midtower Case",
+    "description": "This Mid-Tower Computer Case offers the perfect balance of size, performance, and versatility for gaming and everyday builds. With support for full-sized GPUs, multiple cooling options, and efficient cable management, it ensures a clean and cool system setup. Its modern design and durable construction make it ideal for both first-time builders and experienced PC enthusiasts.",
+    "price": 425,
+    "quantity": 10,
+    "image": "Midtower_Case.jpeg"
+  },
+  {
+    "code": "45",
+    "name": "Clear Blue Light Case",
+    "description": "The Clear Blue Light Gaming Case features a transparent design accented with soft blue LED lighting for a sleek, futuristic look. Its optimized airflow and spacious interior support high-performance components while keeping your system cool during intense gaming sessions. With tempered glass panels and clean cable routing, it brings both style and functionality to any setup.",
+    "price": 315,
+    "quantity": 10,
+    "image": "Clear_Blue_Light_Case.webp"
+  },
+  {
+    "code": "46",
+    "name": "Purple Computer Case",
+    "description": "This sleek purple gaming case combines style and performance, featuring a spacious interior for high-end components and efficient airflow to keep your system cool. Its striking purple finish and customizable RGB lighting make it a standout centerpiece for any gaming setup. Designed for both aesthetics and functionality, it supports multiple fans, radiators, and cable management options for a clean, professional build.",
+    "price": 240,
+    "quantity": 10,
+    "image": "Purple_Computer_Case.webp"
+  },
+  {
+    "code": "47",
+    "name": "Pink Computer Case",
+    "description": "This vibrant pink gaming case blends eye-catching style with high performance, offering ample space for powerful components and optimized airflow for cooling. Its bold color and customizable RGB lighting make it a centerpiece for any setup, while smart cable management and fan support keep your build clean and efficient.",
+    "price": 240,
+    "quantity": 10,
+    "image": "Pink_Computer_Case.webp"
+  },
+  {
+    "code": "48",
+    "name": "Plain Pure Black Computer Case",
+    "description": "This sleek black computer case combines minimalist style with practical design, providing ample space for components and efficient airflow for reliable cooling. Its clean, understated look fits seamlessly into any setup, while thoughtful cable management keeps your build organized.",
+    "price": 166,
+    "quantity": 10,
+    "image": "Plain_Black_computer_Case.jpeg"
+  }
+]

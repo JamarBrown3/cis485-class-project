@@ -1,0 +1,22 @@
+<%# Login page: the Red Leaves login box (dark red border + big title),
+    styled like my store. Receives: title, error, message, userid. %>
+<div id="content" class="rounded auth-box">
+  <div class="hh1">LOGIN</div>
+
+  <% if (message) { %><p class="message success"><%= message %></p><% } %>
+  <% if (error) { %><p class="message error"><%= error %></p><% } %>
+
+  <form method="POST" action="/login">
+    <div class="form-row">
+      <label for="userid">Username</label>
+      <input id="userid" type="text" name="userid" value="<%= userid %>" autocomplete="username" required />
+    </div>
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required />
+    </div>
+    <button class="button1" type="submit">Log in</button>
+  </form>
+
+  <p class="auth-switch">No account yet? <a href="/register">Register here</a></p>
+</div>

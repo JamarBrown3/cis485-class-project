@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Jamar Brown" />
+    <title><%= typeof title !== "undefined" ? title + " | JB Computer Parts" : "JB Computer Parts" %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="/css/nivo-slider.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div id="main">
+      <%- include("partials/header") %>
+
+      <%- body %>
+
+      <%- include("partials/footer") %>
+    </div>
+
+    <script src="/js/nav.js"></script>
+  </body>
+</html>
