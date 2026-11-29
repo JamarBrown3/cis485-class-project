@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.js";
 import shopRoutes from "./routes/shop.js";
 import cartRoutes from "./routes/cart.js";
 import ShoppingCart from "./classes/ShoppingCart.js";
+import { SALE_ENDS, saleIsOn } from "./config/sale.js";
 
 const app = express();
 
@@ -39,6 +40,9 @@ app.use(async (req, res, next) => {
   // Same value under its own name for the header. (The login and register pages
   // pass their own `userid` to refill the form box, which would hide this one.)
   res.locals.loggedInUser = req.session.userid || null;
+  // Holiday sale (config/sale.js): the countdown reads the end date from here.
+  res.locals.saleEnds = SALE_ENDS.toISOString();
+  res.locals.saleIsOn = saleIsOn();
   // Total items in this user's cart, for the badge in the nav.
   res.locals.cartCount = req.session.userid
     ? (await new ShoppingCart(req.session.userid).getCart()).reduce((n, item) => n + item.quantity, 0)

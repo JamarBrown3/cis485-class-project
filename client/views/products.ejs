@@ -31,11 +31,14 @@
       </p>
     </div>
 
-    <%# Countdown timer, from my Xenoblade Countdown.jsx. js/countdown.js fills it in. %>
+    <%# Countdown timer, from my Xenoblade Countdown.jsx. js/countdown.js fills it in.
+        The end date comes from server/config/sale.js (January 1st at midnight). %>
     <div class="side-box sale-box">
-      <h2>Weekly sale</h2>
-      <p>Ends Sunday at midnight:</p>
-      <p id="sale-countdown" class="countdown">Loading...</p>
+      <h2>Holiday sale</h2>
+      <% if (saleIsOn) { %>
+        <p>Up to 30% off marked items. Ends January 1st at midnight:</p>
+      <% } %>
+      <p id="sale-countdown" class="countdown" data-ends="<%= saleEnds %>">Loading...</p>
     </div>
   </div>
 

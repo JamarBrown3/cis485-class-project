@@ -120,7 +120,7 @@ values.
 | ------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Login        | `/login`          | Username + password. Wrong details show an error message.                                                                                |
 | Register     | `/register`       | First name, last name, username, password + confirm. Duplicate usernames are rejected. Passwords are hashed with argon2.                 |
-| Products     | `/products`       | Image slider, all 48 products as cards, **search bar**, **category filter**, **weekly sale countdown**, cart summary.                    |
+| Products     | `/products`       | Image slider, all 48 products as cards, **search bar**, **category filter**, **holiday sale** (marked-down prices and a countdown to January 1st), cart summary.                    |
 | Product page | `/solopage/:code` | One product's full details and an Add to Cart button. An unknown code shows the 404 page.                                                |
 | Cart         | `/cart`           | Every item with quantity, line price and total. Change a quantity, remove an item, or check out.                                         |
 | Thank you    | `/thankyou`       | Checkout confirmation. Empties the cart in the database.                                                                                 |
@@ -138,8 +138,19 @@ are sent to `/login`. The header shows a live cart count on every page.
 - **Category filter:** dropdown built from the products' categories (Graphics Card,
   CPU, Motherboard, Power Supply, Cooling, PC Case, CMOS Battery). Works together
   with the search.
-- **Weekly sale countdown:** live days/hours/minutes/seconds timer to Sunday
-  midnight that restarts every week.
+- **Holiday sale:** 10 of the 48 products are 10–30% off until **January 1st at
+  midnight**. Sale items have a red **SALE -20%** badge and show the old price
+  crossed out with the `<s>` (strike-through) tag next to the sale price, on the
+  products page and the product page. The cart charges the sale price. A live
+  days/hours/minutes/seconds countdown on the products page counts down to the
+  end. After January 1st every product goes back to full price on its own.
+  - The sale items are picked "randomly" in `server/config/sale.js`: each
+    product code is hashed, and the hash decides whether it's on sale and by
+    how much. Because the hash always gives the same answer, the same items
+    stay on sale after a restart, and the price on the page always matches the
+    price in the cart. Changing `SALE_NAME` picks a new random set.
+  - The `catalog` schema didn't change: sale prices are worked out from the
+    normal `price`, so the schemas still match the PDF exactly.
 - **Sticky footer:** stays at the bottom of the window on short pages.
 
 ---
@@ -177,7 +188,7 @@ class_project/
 └── server/
     ├── server.js                   connects to MongoDB, then starts Express
     ├── app.js                      middleware, routes, cart-count badge, 404
-    ├── config/                     database.js, session.js
+    ├── config/                     database.js, session.js, sale.js (holiday sale)
     ├── models/                     Login.js, Catalog.js, Cart.js (Mongoose schemas)
     ├── classes/                    Login.js, ShoppingCart.js (the required classes)
     ├── controllers/                authController, shopController, cartController
@@ -317,6 +328,12 @@ results, and the tools sped up the typing, testing and conversion work.
   and Xenoblade code, fixed the footer so it sticks to the bottom, and made the
   cart badge go through `ShoppingCart`.
 - Wrote this README from my notes on what I did.
+- **Final check (29 November 2026):** retested the whole project against every
+  requirement in the assignment PDF (58 automated checks, all passed), and caught
+  that the cart's checkout link needed to say **Place Order** like the PDF asks.
+- **Holiday sale:** at my request, added the January 1st sale with random items
+  marked down and the old price struck through (`config/sale.js`, the product
+  card, the product page and the countdown).
 
 **ChatGPT** (OpenAI):
 
@@ -342,6 +359,7 @@ results, and the tools sped up the typing, testing and conversion work.
 | Footer                         | sits at the bottom on all 8 short and long pages                                                                                         | passed     |
 | Postman                        | the 16 requests in section 9.2 of the plan (login, register, every cart route, logged-out redirects, 404s)                               | 16 / 16    |
 | Cart badge                     | 3 items → badge 3; checkout → 0 on the thank-you page and after                                                                          | passed     |
+| Final requirements check       | every requirement in the assignment PDF, plus the holiday sale, against a throwaway test database (29 Nov 2026)                           | 58 / 58    |
 
 The classes and backend were tested against FerretDB (a MongoDB-compatible database
 that runs locally) so tests never touched the real project data.

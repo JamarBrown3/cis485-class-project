@@ -1,4 +1,5 @@
 import Catalog from "../models/Catalog.js";
+import { withSale } from "../config/sale.js";
 
 // GET /: the landing page just sends you to the products.
 export async function home(req, res) {
@@ -7,7 +8,8 @@ export async function home(req, res) {
 
 // GET /products: every product from the catalog collection.
 export async function products(req, res) {
-  const products = await Catalog.find().sort({ name: 1 }).lean();
+  // withSale() adds salePrice and percentOff to the products that are on sale.
+  const products = (await Catalog.find().sort({ name: 1 }).lean()).map((p) => withSale(p));
   res.render("products", {
     title: "Products",
     products,
@@ -27,7 +29,7 @@ export async function solopage(req, res) {
   if (!product) {
     return res.status(404).render("notfound", { title: "Not found" });
   }
-  res.render("solopage", { title: product.name, product });
+  res.render("solopage", { title: product.name, product: withSale(product) });
 }
 // GET /about
 export async function about(req, res) {

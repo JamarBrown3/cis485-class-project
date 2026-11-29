@@ -21,7 +21,15 @@
         <p>Available stock: <%= product.quantity %></p>
 
         <div class="event-date">
-          <span class="event-price">$<%= product.price.toFixed(2) %></span>
+          <span class="event-price">
+            <% if (product.salePrice) { %>
+              <span class="sale-badge inline">SALE -<%= product.percentOff %>%</span>
+              <s class="old-price" aria-label="Was $<%= product.price.toFixed(2) %>">$<%= product.price.toFixed(2) %></s>
+              <span class="sale-price">$<%= product.salePrice.toFixed(2) %></span>
+            <% } else { %>
+              $<%= product.price.toFixed(2) %>
+            <% } %>
+          </span>
           <form method="POST" action="/cart/add/<%= product.code %>">
             <button class="button1" type="submit">Add to Cart</button>
           </form>

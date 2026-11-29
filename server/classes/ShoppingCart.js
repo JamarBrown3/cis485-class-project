@@ -1,5 +1,6 @@
 import Cart from "../models/Cart.js";
 import Catalog from "../models/Catalog.js";
+import { currentPrice } from "../config/sale.js";
 
 // making a class called ShoppingCart that handles the shoping cart operations
 
@@ -20,7 +21,7 @@ export default class ShoppingCart {
         // start of update object
         $setOnInsert: {
           name: product.name,
-          price: product.price,
+          price: currentPrice({ code: product.code, price: product.price }), // sale price if it's on sale
           image: product.image,
         },
       }, // end of $setOnInsert object
@@ -60,10 +61,11 @@ export default class ShoppingCart {
       0,
     );
   }
-  // empty the cart of items
+  // empty the cart of items. Returns how many items were deleted (0 = the cart was already empty).
   async emptyCart() {
-    await Cart.deleteMany({ userid: this.userId });
+    const { deletedCount } = await Cart.deleteMany({ userid: this.userId });
     this.items = [];
+    return deletedCount;
   }
 
   // Print the contents of the cart to the console.

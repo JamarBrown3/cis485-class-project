@@ -45,7 +45,9 @@ export async function remove(req, res) {
 // GET /thankyou: "place the order" by emptying this user's cart.
 export async function thankYou(req, res) {
   const cart = new ShoppingCart(req.session.userid);
-  await cart.emptyCart();
+  const deleted = await cart.emptyCart();
+  // Empty cart: nothing to check out, so send them back to the cart page.
+  if (deleted === 0) return res.redirect("/cart");
   res.locals.cartCount = 0; // the header was counted before the cart was emptied
   res.render("thankyou", { title: "Thank You" });
 }
