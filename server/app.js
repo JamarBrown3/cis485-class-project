@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.js";
 import shopRoutes from "./routes/shop.js";
 import cartRoutes from "./routes/cart.js";
 import ShoppingCart from "./classes/ShoppingCart.js";
+import requireLogin from "./middleware/requireLogin.js";
 import { SALE_ENDS, saleIsOn } from "./config/sale.js";
 
 const app = express();
@@ -55,9 +56,10 @@ app.use(authRoutes);
 app.use(shopRoutes);
 app.use(cartRoutes);
 
-// Any other URL: "not found" page.
-
-app.use((req, res) => {
+// Any other URL: "not found" page, for logged-in users only.
+// Logged out, requireLogin sends them to /login instead, so only the
+// login and register pages can be seen before logging in (PDF section 05).
+app.use(requireLogin, (req, res) => {
   res.status(404).render("notfound", { title: "Not found" });
 });
 
