@@ -60,12 +60,14 @@ You need **Node.js 20 or newer** and **MongoDB running on your computer**
 brew services start mongodb-community
 ```
 
-Every other command runs from the `server/` folder.
+You can run these commands from the top project folder or from the `server/`
+folder; both work. The top folder's `package.json` passes each command to `server/`.
+You can also run `server/server.js` directly, for example with the VS Code debugger,
+from any folder.
 
 ```bash
-cd server
 npm install
-cp .env.example .env        # optional, see "Do I need a .env file?" below
+cp server/.env.example server/.env   # optional (run from the top folder), see "Do I need a .env file?" below
 npm run check-db            # optional: confirms the database connection works
 npm run seed                # loads the 48 products from data/catalog.json
 npm start                   # or: npm run dev (restarts when a file changes)

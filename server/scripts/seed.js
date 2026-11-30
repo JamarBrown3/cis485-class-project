@@ -2,7 +2,7 @@
 // Run from server/:  npm run seed
 // Safe to run again: it clears the catalog first, so there are never duplicates.
 // It only touches the catalog collection, never login or cart.
-import "dotenv/config";
+import "../config/env.js";
 import fs from "node:fs";
 import mongoose from "mongoose";
 import { connectDatabase } from "../config/database.js";

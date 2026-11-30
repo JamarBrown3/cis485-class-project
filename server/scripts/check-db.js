@@ -1,7 +1,7 @@
 // One-time connection test: npm run check-db (from server/).
 // Writes one document, reads it back, then deletes it and its
 // temporary collection, so nothing is left behind.
-import "dotenv/config";
+import "../config/env.js";
 import mongoose from "mongoose";
 import { connectDatabase } from "../config/database.js";
 
