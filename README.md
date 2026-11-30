@@ -455,15 +455,7 @@ that runs locally) so tests never touched the real project data.
 
 ---
 
-## 6. What's left
-
-- CSS polish on a few pages.
-- Zip the project **with** `server/data/catalog.json` and **without**
-  `node_modules` and `.env`.
-
----
-
-## 7. Credits
+## 6. Credits
 
 - Page template: **Red Leaves**, designed by
   [Free Web Templates](http://www.metamorphozis.com/free_templates/free_templates.php),
