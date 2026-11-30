@@ -34,17 +34,44 @@ export async function add(req, res) {
   res.redirect(safeBack);
 }
 
+// The cart page's Update and Remove buttons (js/cart.js) send their forms in
+// the background and ask for JSON, so the page doesn't reload and jump to the
+// top. True when the request asked for JSON.
+function wantsJson(req) {
+  return req.get("Accept")?.includes("application/json");
+}
+
+// The cart as JSON: every item's quantity and subtotal, the grand total and
+// the item count for the nav badge. js/cart.js updates the page from this.
+async function cartJson(cart, userid) {
+  const items = await cart.getCart(userid); // must run before getTotal()
+  return {
+    ok: true,
+    items: items.map((item) => ({
+      code: item.code,
+      quantity: item.quantity,
+      subtotal: item.price * item.quantity,
+    })),
+    total: cart.getTotal(),
+    cartCount: items.reduce((n, item) => n + item.quantity, 0),
+  };
+}
+
 // POST /cart/update/:code: set a new quantity from the cart page.
 export async function update(req, res) {
   const userid = req.session.userid;
   const quantity = req.body.quantity || "";
+  const cart = new ShoppingCart(userid);
 
   // only whole number 0-99. Anything else is ignored
   if (!/^\d{1,2}$/.test(quantity)) {
+    if (wantsJson(req)) {
+      return res.status(400).json({ ...(await cartJson(cart, userid)), ok: false });
+    }
     return res.redirect("/cart");
   }
-  const cart = new ShoppingCart(userid);
   await cart.setItemQty(userid, req.params.code, Number(quantity)); // 0 removes the item
+  if (wantsJson(req)) return res.json(await cartJson(cart, userid));
   res.redirect("/cart");
 }
 
@@ -53,6 +80,7 @@ export async function remove(req, res) {
   const userid = req.session.userid;
   const cart = new ShoppingCart(userid);
   await cart.delItem(userid, req.params.code);
+  if (wantsJson(req)) return res.json(await cartJson(cart, userid));
   res.redirect("/cart");
 }
 

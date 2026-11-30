@@ -159,7 +159,9 @@ are sent to `/login`. The header shows a live cart count on every page.
   you scroll, so the cart count and links are always in reach.
 - **Add to Cart without a page reload:** the item is added in the background,
   so the page stays where it is, the cart count updates and the button shows
-  "✓ Added" (`js/addToCart.js`). Without JavaScript it still works as a normal form.
+  "✓ Added" (`js/addToCart.js`). On the cart page, Update and Remove work the same
+  way (`js/cart.js`): totals and the cart count change in place. Without
+  JavaScript all of these still work as normal forms.
 - **Slider controls:** Pause/Play and a button for each slide (PC cases,
   graphics cards, parts & more). The slider also works on smaller screens.
 - **Search bar:** filters the product cards by name as you type and shows
@@ -211,7 +213,7 @@ class_project/
 │   │   └── login, register, products, solopage, cart, thankyou, about, contact, notfound
 │   └── public/
 │       ├── css/                    styles.css, nivo-slider.css
-│       ├── js/                     nav.js, products.js, slider.js, addToCart.js, countdown.js, contact.js
+│       ├── js/                     nav.js, products.js, slider.js, addToCart.js, cart.js, countdown.js, contact.js
 │       ├── lib/                    jQuery + nivo slider (from Red Leaves)
 │       └── images/                 product photos, banners, template images
 └── server/

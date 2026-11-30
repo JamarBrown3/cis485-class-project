@@ -31,7 +31,7 @@
       </thead>
       <tbody>
         <% items.forEach((item) => { %>
-          <tr>
+          <tr data-code="<%= item.code %>">
             <td class="cart-photo-cell">
               <a href="/solopage/<%= item.code %>">
                 <img class="cart-photo" src="/images/<%= item.image %>" alt="<%= item.name %>" loading="lazy" />
@@ -54,11 +54,11 @@
             </td>
             <td>
               <span class="cart-cell-label" aria-hidden="true">Subtotal</span>
-              <strong class="cart-money">$<%= (item.price * item.quantity).toFixed(2) %></strong>
+              <strong class="cart-money cart-subtotal">$<%= (item.price * item.quantity).toFixed(2) %></strong>
             </td>
             <td>
               <span class="cart-cell-label" aria-hidden="true">Remove</span>
-              <form method="POST" action="/cart/delete/<%= item.code %>">
+              <form class="cart-remove-form" method="POST" action="/cart/delete/<%= item.code %>">
                 <button class="button2" type="submit" aria-label="Remove <%= item.name %> from cart">Remove</button>
               </form>
             </td>
@@ -81,3 +81,6 @@
     </div>
   <% } %>
 </div>
+
+<%# Update and Remove without reloading the page %>
+<script src="/js/cart.js"></script>
