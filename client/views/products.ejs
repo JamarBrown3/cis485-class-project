@@ -17,19 +17,16 @@
     <img src="/images/banners/slide2_gpus.jpg" alt="We sell graphics cards" />
     <img src="/images/banners/slide3_more.jpg" alt="We sell power supplies, motherboards, CPUs and cooling" />
   </div>
-</div>
 
-<script>
-  (function () {
-    var slides = document.querySelectorAll(".slider-static img");
-    var current = 0;
-    setInterval(function () {
-      slides[current].classList.remove("active");
-      current = (current + 1) % slides.length;
-      slides[current].classList.add("active");
-    }, 4000);
-  })();
-</script>
+  <%# Slider controls (js/slider.js): pause/play, or pick a slide.
+      They work for both the big and the small slider. %>
+  <div class="slider-controls" role="group" aria-label="Slider controls">
+    <button type="button" id="slider-toggle" aria-pressed="false">❚❚ Pause</button>
+    <button type="button" class="slide-pick active" data-slide="0">PC cases</button>
+    <button type="button" class="slide-pick" data-slide="1">Graphics cards</button>
+    <button type="button" class="slide-pick" data-slide="2">Parts &amp; more</button>
+  </div>
+</div>
 
 <div id="content">
   <div id="left">
@@ -94,8 +91,4 @@
 <%# Red Leaves slider scripts (from the template's lib folder) %>
 <script src="/lib/jquery-1.4.3.min.js"></script>
 <script src="/lib/jquery.nivo.slider.pack.js"></script>
-<script>
-  $(window).load(function () {
-    $("#slider").nivoSlider({ effect: "fade", pauseTime: 4000 });
-  });
-</script>
+<script src="/js/slider.js"></script>

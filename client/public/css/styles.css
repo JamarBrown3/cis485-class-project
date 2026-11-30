@@ -238,6 +238,46 @@ a.nivo-prevNav {
   background: #fff;
 }
 
+/* Slider controls: Pause/Play and one button per slide (js/slider.js) */
+.slider-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.slider-controls button {
+  padding: 7px 16px;
+  border: 2px solid #b71c1c;
+  border-radius: 999px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.slider-controls button:hover,
+.slider-controls button:focus-visible {
+  background: #f44336;
+  color: #fff;
+}
+
+/* The slide on screen right now */
+.slider-controls .slide-pick.active {
+  background: #b71c1c;
+  color: #fff;
+}
+
+/* Pause/Play stands out from the slide buttons */
+#slider-toggle {
+  background: #1b2a6b;
+  border-color: #1b2a6b;
+  color: #fff;
+}
+
 /* Small-screen slider: the same 3 banners, fading in and out at any width */
 .slider-static {
   display: none;

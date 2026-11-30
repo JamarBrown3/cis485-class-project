@@ -142,7 +142,7 @@ values.
 | ------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Login        | `/login`          | Username + password. Wrong details show an error message.                                                                                |
 | Register     | `/register`       | First name, last name, username, password + confirm. Duplicate usernames are rejected. Passwords are hashed with argon2.                 |
-| Products     | `/products`       | Image slider (3 slides: PC cases, graphics cards, then parts and more; it also slides on smaller screens), all 48 products as cards, **search bar**, **category filter**, **holiday sale** (marked-down prices and a countdown to January 1st), cart summary.                    |
+| Products     | `/products`       | Image slider (3 slides: PC cases, graphics cards, then parts and more; it also slides on smaller screens, with Pause/Play and a button to pick each slide), all 48 products as cards, **search bar**, **category filter**, **holiday sale** (marked-down prices and a countdown to January 1st), cart summary.                    |
 | Product page | `/solopage/:code` | One product's full details and an Add to Cart button. An unknown code shows the 404 page.                                                |
 | Cart         | `/cart`           | Every item with quantity, line price and total. Change a quantity, remove an item, or check out.                                         |
 | Thank you    | `/thankyou`       | Checkout confirmation. Empties the cart in the database.                                                                                 |
@@ -204,7 +204,7 @@ class_project/
 │   │   └── login, register, products, solopage, cart, thankyou, about, contact, notfound
 │   └── public/
 │       ├── css/                    styles.css, nivo-slider.css
-│       ├── js/                     nav.js, products.js, countdown.js, contact.js
+│       ├── js/                     nav.js, products.js, slider.js, countdown.js, contact.js
 │       ├── lib/                    jQuery + nivo slider (from Red Leaves)
 │       └── images/                 product photos, banners, template images
 └── server/
