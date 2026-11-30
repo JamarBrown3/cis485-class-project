@@ -205,6 +205,7 @@ are sent to `/login`. The header shows a live cart count on every page.
 ```
 class_project/
 ├── README.md
+├── package.json                    lets npm install / npm start / npm run dev work from this top folder
 ├── classproject_instructions/      Plan 1 (original plan) and Plan 2 (final plan + build record)
 ├── client/
 │   ├── views/                      EJS pages
@@ -229,6 +230,62 @@ class_project/
     ├── data/catalog.json           the 48 products
     └── scripts/                    check-db.js, seed.js
 ```
+
+### Why I organized it this way
+
+I split the project by **job**: each folder does one thing, so I always knew
+where a piece of code belonged, and a bug in one part didn't spread to the
+others. Here's the reason behind each part of the tree, from the top down:
+
+```
+class_project/
+│
+├── client/  ── everything the BROWSER gets
+│   │           Kept apart from server/ so page design and server code never mix.
+│   │           I could restyle the store without touching the database code.
+│   │
+│   ├── views/  ── the EJS pages the server fills in with data
+│   │   ├── layout.ejs  ── ONE shared frame (head, header, footer) for every page,
+│   │   │                  so the Red Leaves look is written once, not 9 times
+│   │   └── partials/   ── pieces used on more than one page. productCard.ejs is one
+│   │                      card, reused for all 48 products in a loop
+│   │
+│   └── public/  ── files sent to the browser as they are (Express static)
+│       ├── css/     ── the look
+│       ├── js/      ── what happens in the browser (search, slider, Add to Cart)
+│       ├── lib/     ── outside code from the template (jQuery, nivo slider),
+│       │              kept separate from code I wrote
+│       └── images/  ── photos the catalog and the pages point to
+│
+└── server/  ── everything that runs in NODE (the browser never sees it)
+    │
+    ├── server.js / start.js / app.js  ── start-up, in 3 small steps:
+    │       server.js  installs packages if they're missing (so it runs right after unzipping)
+    │       start.js   connects to MongoDB, then starts listening
+    │       app.js     sets up Express: sessions, static files, routes, 404
+    │
+    ├── routes/       ── WHICH URL goes WHERE (the map, no logic)
+    ├── middleware/   ── checks that run BEFORE a page: requireLogin blocks
+    │                    every page except login/register (PDF section 05)
+    ├── controllers/  ── WHAT happens for each URL (read the form, call a class,
+    │                    pick a page to show)
+    ├── classes/      ── the two classes the PDF requires (sections 06 and 07).
+    │                    They're the ONLY code that touches the login and cart
+    │                    collections, so every cart change goes through ShoppingCart
+    ├── models/       ── the Mongoose schemas: the exact fields from PDF section 03
+    ├── config/       ── settings in one place: database, sessions, .env, sale dates
+    ├── data/         ── catalog.json, the product list (PDF section 08)
+    └── scripts/      ── one-off commands: npm run seed, npm run check-db
+```
+
+**Each layer only talks to the one below it** (see the flow just below). For
+example, a controller never reads the cart collection directly; it asks
+`ShoppingCart`. That's how the project meets the PDF's rule that the app uses
+the classes for the collections.
+
+**This follows the MVC pattern** (Model, View, Controller): `models/` are the M,
+`client/views/` are the V and `controllers/` are the C, with `routes/`
+connecting URLs to controllers.
 
 ### How a request flows
 
