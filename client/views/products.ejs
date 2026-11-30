@@ -4,13 +4,32 @@
 <div class="top">
   <div id="slider-wrapper">
     <div id="slider" class="nivoSlider">
-      <img src="/images/banners/banner_gpus.jpg" alt="Graphics cards" title="Graphics cards: RTX 4060 to 5080" />
-      <img src="/images/banners/banner_power.jpg" alt="Power supplies" title="Power supplies: 650W to 1200W" />
-      <img src="/images/banners/banner_cases.jpg" alt="Cases and cooling" title="Cases and cooling" />
+      <%# The text ("We sell PC cases" ...) is part of each banner image. %>
+      <img src="/images/banners/slide1_cases.jpg" alt="We sell PC cases" />
+      <img src="/images/banners/slide2_gpus.jpg" alt="We sell graphics cards" />
+      <img src="/images/banners/slide3_more.jpg" alt="We sell power supplies, motherboards, CPUs and cooling" />
     </div>
   </div>
-  <img class="slider-static" src="/images/banners/banner_gpus.jpg" alt="Graphics cards, power supplies, cases and cooling" />
+  <%# Smaller screens: the nivo slider is fixed at 998px, so this version shows
+      the same 3 banners at any width and fades between them every 4 seconds. %>
+  <div class="slider-static">
+    <img class="active" src="/images/banners/slide1_cases.jpg" alt="We sell PC cases" />
+    <img src="/images/banners/slide2_gpus.jpg" alt="We sell graphics cards" />
+    <img src="/images/banners/slide3_more.jpg" alt="We sell power supplies, motherboards, CPUs and cooling" />
+  </div>
 </div>
+
+<script>
+  (function () {
+    var slides = document.querySelectorAll(".slider-static img");
+    var current = 0;
+    setInterval(function () {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }, 4000);
+  })();
+</script>
 
 <div id="content">
   <div id="left">

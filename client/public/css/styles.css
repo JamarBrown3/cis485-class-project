@@ -238,11 +238,32 @@ a.nivo-prevNav {
   background: #fff;
 }
 
-/* Static banner shown instead of the slider on small screens */
+/* Small-screen slider: the same 3 banners, fading in and out at any width */
 .slider-static {
   display: none;
+  position: relative;
   width: 100%;
   border-radius: 6px;
+  overflow: hidden;
+}
+
+.slider-static img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* The first banner stays in the page flow so the box gets its height */
+.slider-static img:first-child {
+  position: relative;
+}
+
+.slider-static img.active {
+  opacity: 1;
 }
 
 /* ---------- 6. Content area and headings (Red Leaves) ---------- */
