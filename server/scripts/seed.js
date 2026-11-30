@@ -1,24 +1,15 @@
 // Loads data/catalog.json into the catalog collection.
-// Run from server/:  npm run seed
+// Run:  npm run seed   (the server also does this by itself when the catalog is empty)
 // Safe to run again: it clears the catalog first, so there are never duplicates.
 // It only touches the catalog collection, never login or cart.
 import "../config/env.js";
-import fs from "node:fs";
 import mongoose from "mongoose";
 import { connectDatabase } from "../config/database.js";
-import Catalog from "../models/Catalog.js";
+import { loadCatalog } from "../config/loadCatalog.js";
 
 try {
-  const items = JSON.parse(
-    fs.readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"),
-  );
-
   await connectDatabase();
-  await Catalog.deleteMany({});
-  await Catalog.insertMany(items);
-  await Catalog.syncIndexes();
-
-  const count = await Catalog.countDocuments();
+  const count = await loadCatalog();
   console.log(`✅ Loaded ${count} catalog items into "catalog".`);
 } catch (error) {
   console.error("❌ Seed failed:", error.message);

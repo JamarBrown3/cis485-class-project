@@ -65,6 +65,12 @@ folder; both work. The top folder's `package.json` passes each command to `serve
 You can also run `server/server.js` directly, for example with the VS Code debugger,
 from any folder.
 
+**Shortcut:** with MongoDB running, you can skip `npm install` and `npm run seed`.
+When `server.js` starts, it checks whether the packages are installed. If they
+aren't (a fresh copy), it runs `npm install` once; if they are, it skips the
+install. Then, if the `catalog` collection is empty, it loads the 48 products
+from `catalog.json`. So pressing Run on `server.js` works right after unzipping.
+
 ```bash
 npm install
 cp server/.env.example server/.env   # optional (run from the top folder), see "Do I need a .env file?" below
@@ -202,9 +208,10 @@ class_project/
 │       ├── lib/                    jQuery + nivo slider (from Red Leaves)
 │       └── images/                 product photos, banners, template images
 └── server/
-    ├── server.js                   connects to MongoDB, then starts Express
+    ├── server.js                   start file: installs packages if missing, then runs start.js
+    ├── start.js                    connects to MongoDB, loads the catalog if empty, starts Express
     ├── app.js                      middleware, routes, cart-count badge, 404
-    ├── config/                     database.js, session.js, sale.js (holiday sale)
+    ├── config/                     database.js, session.js, env.js, loadCatalog.js, sale.js (holiday sale)
     ├── models/                     Login.js, Catalog.js, Cart.js (Mongoose schemas)
     ├── classes/                    Login.js, ShoppingCart.js (the required classes)
     ├── controllers/                authController, shopController, cartController
