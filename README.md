@@ -74,6 +74,20 @@ npm start                   # or: npm run dev (restarts when a file changes)
 Then open **http://localhost:3000** (or whatever `PORT` is set to in `.env`) and
 register an account.
 
+### Viewing the data in MongoDB Compass
+
+1. Open MongoDB Compass and connect to `mongodb://localhost:27017` (the default
+   connection Compass offers; no username or password).
+2. Open the **`class_project`** database. It appears after `npm run seed`.
+3. The collections from the PDF are:
+   - `catalog`: the 48 products from `catalog.json`.
+   - `login`: one document per registered user. The password is an Argon2 hash, not plain text.
+   - `cart`: one document per item in a user's cart. Click the refresh button in
+     Compass after adding items in the store.
+
+   There is also a `sessions` collection. It holds the login sessions that
+   express-session saves.
+
 ### Do I need a `.env` file?
 
 No. Without one, the project uses `mongodb://127.0.0.1:27017`, the database
