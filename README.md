@@ -143,7 +143,7 @@ values.
 | Login        | `/login`          | Username + password. Wrong details show an error message.                                                                                |
 | Register     | `/register`       | First name, last name, username, password + confirm. Duplicate usernames are rejected. Passwords are hashed with argon2.                 |
 | Products     | `/products`       | Image slider (3 slides: PC cases, graphics cards, then parts and more; it also slides on smaller screens, with Pause/Play and a button to pick each slide), all 48 products as cards, **search bar**, **category filter**, **holiday sale** (marked-down prices and a countdown to January 1st), cart summary.                    |
-| Product page | `/solopage/:code` | One product's full details and an Add to Cart button. An unknown code shows the 404 page.                                                |
+| Product page | `/solopage/:code` | One product's full details and an Add to Cart button. Add to Cart (here and on the products page) adds the item without reloading, so the page doesn't jump to the top; the cart count updates right away. An unknown code shows the 404 page.                                                |
 | Cart         | `/cart`           | Every item with quantity, line price and total. Change a quantity, remove an item, or check out.                                         |
 | Thank you    | `/thankyou`       | Checkout confirmation. Empties the cart in the database.                                                                                 |
 | About        | `/about`          | Project member (my full name) and team cards.                                                                                            |
@@ -155,6 +155,13 @@ are sent to `/login`. The header shows a live cart count on every page.
 
 ### Extra features (beyond the assignment)
 
+- **Sticky header:** the nav bar and logo stay at the top of the window while
+  you scroll, so the cart count and links are always in reach.
+- **Add to Cart without a page reload:** the item is added in the background,
+  so the page stays where it is, the cart count updates and the button shows
+  "✓ Added" (`js/addToCart.js`). Without JavaScript it still works as a normal form.
+- **Slider controls:** Pause/Play and a button for each slide (PC cases,
+  graphics cards, parts & more). The slider also works on smaller screens.
 - **Search bar:** filters the product cards by name as you type and shows
   "Showing X of 48 products."
 - **Category filter:** dropdown built from the products' categories (Graphics Card,
@@ -204,7 +211,7 @@ class_project/
 │   │   └── login, register, products, solopage, cart, thankyou, about, contact, notfound
 │   └── public/
 │       ├── css/                    styles.css, nivo-slider.css
-│       ├── js/                     nav.js, products.js, slider.js, countdown.js, contact.js
+│       ├── js/                     nav.js, products.js, slider.js, addToCart.js, countdown.js, contact.js
 │       ├── lib/                    jQuery + nivo slider (from Red Leaves)
 │       └── images/                 product photos, banners, template images
 └── server/

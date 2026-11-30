@@ -12,12 +12,26 @@ export async function view(req, res) {
 }
 
 // POST /cart/add/:code: add 1 of this product (or 1 more if it's already there).
-
+//
+// The Add to Cart buttons (js/addToCart.js) send this in the background and
+// get JSON back, so the page doesn't reload or jump to the top.
+// Without JavaScript the form is sent normally, and the user is sent back to
+// the page they were on (`back`), at the same product.
 export async function add(req, res) {
   const userid = req.session.userid;
   const cart = new ShoppingCart(userid);
   await cart.addItem(userid, req.params.code); // price comes from the catalog, not the form
-  res.redirect("/products");
+
+  if (req.get("Accept")?.includes("application/json")) {
+    const items = await cart.getCart(userid);
+    const cartCount = items.reduce((n, item) => n + item.quantity, 0);
+    return res.json({ ok: true, cartCount });
+  }
+
+  // Only allow our own pages as `back`, never another website.
+  const back = req.body?.back || "";
+  const safeBack = /^\/(products(#product-\d+)?|solopage\/\d+)$/.test(back) ? back : "/products";
+  res.redirect(safeBack);
 }
 
 // POST /cart/update/:code: set a new quantity from the cart page.

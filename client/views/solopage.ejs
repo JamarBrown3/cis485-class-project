@@ -30,7 +30,8 @@
               $<%= product.price.toFixed(2) %>
             <% } %>
           </span>
-          <form method="POST" action="/cart/add/<%= product.code %>">
+          <form class="add-to-cart" method="POST" action="/cart/add/<%= product.code %>">
+            <input type="hidden" name="back" value="/solopage/<%= product.code %>" />
             <button class="button1" type="submit">Add to Cart</button>
           </form>
         </div>

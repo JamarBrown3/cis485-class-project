@@ -75,13 +75,29 @@ a {
 }
 
 /* ---------- 4. Header: nav and logo ---------- */
+/* Sticky: the header stays at the top of the window while the page scrolls.
+   The dark bar behind it reaches the edges of the window (box-shadow +
+   clip-path), so the page doesn't show through it while scrolling. */
 #header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* above the slider (z-index 99) and the product cards */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 0 12px 0;
+  padding: 12px 0;
+  background: #0a0e1e;
+  box-shadow: 0 0 0 100vmax #0a0e1e;
+  clip-path: inset(0 -100vmax -6px -100vmax);
+  border-bottom: 3px solid var(--button-red);
+}
+
+/* Links that jump to a spot on the page (like #product-7) land below the
+   sticky header instead of under it. */
+html {
+  scroll-padding-top: 110px;
 }
 
 #buttons {
@@ -450,6 +466,14 @@ h2 {
   color: #fff;
 }
 
+/* Shown for a moment after Add to Cart works (js/addToCart.js) */
+.button1.added,
+.button1.added:hover {
+  background-color: #2e9e4f;
+  color: #fff;
+  cursor: default;
+}
+
 /* Remove */
 .button2 {
   border: 2px dotted #471ac2;
@@ -671,17 +695,38 @@ h2 {
 }
 
 @media (max-width: 760px) {
+  /* Phones: keep the sticky header short so it doesn't fill the screen */
   #header {
     flex-direction: column-reverse;
     align-items: stretch;
+    gap: 6px;
+    padding: 8px 0;
   }
 
   #logo {
     text-align: center;
   }
 
+  #logo b a {
+    font-size: 19px;
+  }
+
+  #logo h2 {
+    display: none; /* tagline */
+  }
+
   #buttons {
     justify-content: center;
+    padding: 4px;
+  }
+
+  .nav-button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  html {
+    scroll-padding-top: 130px;
   }
 
   #left,

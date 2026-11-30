@@ -19,7 +19,7 @@
     p.description.length > 120 ? p.description.slice(0, 120) + "..." : p.description;
 %>
 <%# data-name / data-category are read by js/products.js for search and filter %>
-<article class="event-information<%= p.salePrice ? ' on-sale' : '' %>" data-name="<%= p.name.toLowerCase() %>" data-category="<%= label %>">
+<article id="product-<%= p.code %>" class="event-information<%= p.salePrice ? ' on-sale' : '' %>" data-name="<%= p.name.toLowerCase() %>" data-category="<%= label %>">
   <a href="/solopage/<%= p.code %>" class="event-image-link">
     <% if (p.salePrice) { %><span class="sale-badge">SALE -<%= p.percentOff %>%</span><% } %>
     <img class="event-image" src="/images/<%= p.image %>" alt="<%= p.name %>" loading="lazy" />
@@ -42,7 +42,8 @@
           $<%= p.price.toFixed(2) %>
         <% } %>
       </span>
-      <form method="POST" action="/cart/add/<%= p.code %>">
+      <form class="add-to-cart" method="POST" action="/cart/add/<%= p.code %>">
+        <input type="hidden" name="back" value="/products#product-<%= p.code %>" />
         <button class="button1" type="submit">Add to Cart</button>
       </form>
     </div>
